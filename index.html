@@ -55,7 +55,76 @@ textarea{width:100%;min-height:130px;background:#0d151c;color:var(--ink);border:
 .result{border-left:3px solid var(--accent);padding:10px 16px;margin:14px 0;background:#18242c}
 footer{position:relative;z-index:2;padding:12px 22px;color:#879398;font-size:11px;text-align:right}
 @media(max-width:620px){.choices{grid-template-columns:1fr}.screen{min-height:calc(100vh - 24px)}#app{padding:12px}.npc-stage{min-height:150px}.npc{transform:scale(.8);transform-origin:bottom}.topbar{font-size:10px}}
-</style>
+
+/* --- THE IDEAL: pixel city redesign --- */\n.npc-marker.visited{opacity:.42;filter:grayscale(1)}.npc-marker.visited:after{content:"✓";position:absolute;top:-10px;right:0;color:#e6d49c;background:#17232b;border:1px solid #e6d49c;padding:1px 4px;font-size:10px}
+:root{--pixel-line:#17202a;--pixel-gold:#e4c982}
+.screen{border:4px solid #29343a;box-shadow:0 0 0 4px #111820,0 24px 70px #0009}
+.city-bg{background:linear-gradient(#273d50 0 62%,#46505a 62%)}
+.city-bg:before,.city-bg:after{opacity:.25}
+#intro .city-bg{background:linear-gradient(#253b50 0 58%,#59636a 58% 100%)}
+#intro .city-bg:before{bottom:23%;height:47%;background:repeating-linear-gradient(90deg,transparent 0 7%,#17232d 7% 10%,transparent 10% 14%),linear-gradient(90deg,#182934,#3c4a51,#1b2932)}
+#intro .city-bg:after{height:26%;background:linear-gradient(#667078,#2a3339)}
+#intro .content{min-height:680px;justify-content:center}
+#intro h1{text-shadow:5px 5px 0 #17232d,9px 9px 0 #0005;letter-spacing:.12em}
+#intro .panel{background:#14212aeF;border:3px solid #b4a77e;box-shadow:8px 8px 0 #111820}
+#mode .mode-card{min-height:120px;text-align:left;padding:20px;vertical-align:top}
+#mode .mode-card:hover{transform:translateY(-3px)}
+.choices{gap:12px}.choice{border:2px solid #53636b;box-shadow:3px 3px 0 #0c1318;transition:.15s}
+.choice:hover,.choice.selected{border-color:#e5cc8c;transform:translate(-2px,-2px);box-shadow:5px 5px 0 #0c1318}
+.explore-world{position:relative;z-index:1;flex:1;min-height:430px;overflow:hidden;background:#273b4a}
+.pixel-sky{position:absolute;inset:0 0 42% 0;background:linear-gradient(#24394d,#607080);overflow:hidden}
+.moon{position:absolute;right:12%;top:12%;width:42px;height:42px;background:#e7d7a8;box-shadow:0 0 0 8px #e7d7a822,0 0 30px #e7d7a855}
+.cloud{position:absolute;width:100px;height:16px;background:#a9b7b8;opacity:.25;top:22%;box-shadow:20px -12px 0 -2px #a9b7b8,42px 0 0 #a9b7b8}
+.cloud-a{left:15%}.cloud-b{left:62%;top:38%;transform:scale(.7)}
+.city-backdrop{position:absolute;inset:0;background:linear-gradient(transparent 0 42%,#37434a 42% 58%,#273039 58% 100%);overflow:hidden}
+.building{position:absolute;bottom:40%;background:#26323b;border:4px solid #1a252c;box-shadow:7px 7px 0 #17222a;display:grid;grid-template-columns:repeat(2,13px);gap:13px;padding:17px 14px 30px}
+.building i{width:13px;height:17px;background:#d8c58b;box-shadow:0 0 8px #d8c58b66}
+.building b{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:8px;color:#c5c1a9;letter-spacing:1px}
+.b-one{left:2%;height:190px}.b-two{left:24%;height:235px;background:#303b42}.b-three{right:23%;height:180px;background:#35424a}.b-four{right:2%;height:220px;background:#27343d}
+.tree{position:absolute;bottom:39%;width:18px;height:68px;background:#433b32;z-index:1}
+.tree:before{content:"";position:absolute;width:70px;height:65px;left:-26px;top:-44px;background:#425d57;box-shadow:0 -10px 0 #506a5e,12px -22px 0 -6px #617565;border:3px solid #273b3b}
+.tree-a{left:18%}.tree-b{right:16%;transform:scale(.8)}
+.lamp{position:absolute;bottom:38%;width:5px;height:110px;background:#202b32;z-index:2}
+.lamp:before{content:"";position:absolute;top:-8px;left:-7px;width:20px;height:13px;background:#e5d69f;box-shadow:0 0 22px 8px #e5d69f55}
+.lamp-a{left:8%}.lamp-b{right:8%;height:95px}
+.road{position:absolute;bottom:0;left:0;right:0;height:39%;background:linear-gradient(170deg,#424b50,#202a31);border-top:7px solid #7d817a}
+.road-mark{position:absolute;left:0;right:0;top:55%;border-top:3px dashed #c1bda7;opacity:.55}
+.sidewalk{position:absolute;bottom:38%;height:5%;left:0;right:0;background:repeating-linear-gradient(90deg,#8c8b7c 0 48px,#555e60 48px 51px)}
+.npc-marker{position:absolute;z-index:5;bottom:24%;width:65px;height:115px;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:filter .15s,transform .15s}
+.npc-marker:hover{filter:brightness(1.35);transform:translateY(-4px)}
+.npc-marker small{font-size:9px;color:#f0e8d1;background:#17232b;padding:3px 5px;white-space:nowrap;margin-top:5px}
+.npc-figure{position:relative;width:34px;height:48px;background:#b28c6c;border:3px solid #18232a;box-shadow:4px 4px 0 #0005}
+.npc-figure:before{content:"";position:absolute;left:4px;top:-25px;width:20px;height:22px;background:#d2ad88;border:3px solid #18232a}
+.npc-figure:after{content:"";position:absolute;left:8px;top:-16px;width:3px;height:3px;background:#1a252c;box-shadow:9px 0 #1a252c}
+.npc-figure i{position:absolute;bottom:-15px;left:2px;width:9px;height:15px;background:#29343a;box-shadow:13px 0 #29343a}
+.npc-figure.blue{background:#637f91}.npc-figure.red{background:#936b61}.npc-figure.green{background:#647c68}.npc-figure.gray{background:#777c80}
+.n0{left:12%}.n1{left:30%}.n2{left:49%}.n3{left:68%}.n4{left:84%}
+.player{position:absolute;z-index:8;bottom:14%;left:46%;width:29px;height:43px;background:#d3b77c;border:3px solid #18232a;box-shadow:4px 4px 0 #0005;transition:left .12s,bottom .12s}
+.player:before{content:"";position:absolute;left:3px;top:-23px;width:17px;height:20px;background:#d4ae8b;border:3px solid #18232a}
+.player:after{content:"";position:absolute;left:7px;top:-14px;width:3px;height:3px;background:#1a252c;box-shadow:8px 0 #1a252c}
+.player span{position:absolute;left:3px;bottom:-12px;width:7px;height:12px;background:#28343a;box-shadow:12px 0 #28343a}
+.map-hint{position:absolute;bottom:10px;left:12px;background:#101820dd;color:#d4d1c4;padding:8px 10px;font-size:10px;z-index:10}
+.city-bottom{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 18px;background:#101820;color:#c5c7bd;font-size:11px;min-height:54px}
+.dialogue-layer{position:absolute;z-index:20;left:0;right:0;bottom:55px;display:flex;align-items:flex-end;gap:16px;padding:18px 24px;background:linear-gradient(transparent,#0d1518e8 20%)}
+.dialogue-layer[hidden]{display:none}
+.dialogue-portrait{width:100px;flex:0 0 100px;height:130px;background:#26363d;border:3px solid #b7aa82;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;box-shadow:5px 5px 0 #0007}
+.portrait-person{width:47px;height:72px;background:#a68a70;border:4px solid #17232b;position:relative}
+.portrait-person:before{content:"";position:absolute;width:32px;height:30px;left:3px;top:-30px;background:#d2ae8b;border:4px solid #17232b}
+.dialogue{flex:1;max-width:none;margin:0;background:#101820f5;border:3px solid #b7aa82;box-shadow:6px 6px 0 #0007;min-height:150px}
+.dialogue-text{min-height:56px}
+.city-bottom .btn{padding:8px 12px;margin:0;font-size:11px}
+.mode-orwell .pixel-sky{background:linear-gradient(#111c2b,#344653)}
+.mode-orwell .moon{background:#b9c1c2;box-shadow:0 0 24px #a8b9c655}
+.mode-orwell .building{filter:grayscale(.45) brightness(.78)}
+.mode-orwell .lamp:before{background:#d6c58e;box-shadow:0 0 13px 5px #d6c58e44}
+.mode-huxley .pixel-sky{background:linear-gradient(#b4a58a,#d2bd94)}
+.mode-huxley .moon{background:#f0dca7;box-shadow:0 0 0 9px #f0dca722,0 0 35px #f0dca777}
+.mode-huxley .building{filter:sepia(.3) brightness(1.18)}
+.mode-huxley .road{background:linear-gradient(170deg,#64645a,#3b4541)}
+.mode-huxley .npc-marker small{background:#6c6c58}
+.mode-huxley .map-hint{background:#5e5b4cdd}
+@media(max-width:620px){.explore-world{min-height:390px}.building{transform:scale(.75);transform-origin:bottom}.b-two{left:20%}.b-three{right:17%}.npc-marker{transform:scale(.8);transform-origin:bottom}.n0{left:4%}.n1{left:23%}.n2{left:43%}.n3{left:63%}.n4{left:82%}.map-hint{font-size:8px}.dialogue-layer{padding:8px;gap:8px;bottom:52px}.dialogue-portrait{display:none}.dialogue{padding:12px;min-height:145px}.city-bottom{font-size:9px}}
+\n</style>
 </head>
 <body>
 <div id="app">
@@ -71,9 +140,35 @@ footer{position:relative;z-index:2;padding:12px 22px;color:#879398;font-size:11p
 <p class="small">ORWELL은 통제와 사회적 기준을, HUXLEY는 편안함과 만족을 통한 동조를 모티프로 합니다.</p></div></div><footer>THE IDEAL · 02 / WORLD</footer></section>
 <section class="screen" id="selection"><div class="city-bg"></div><div class="content">
 <div class="kicker" id="selection-kicker">FIRST SELECTION</div><h2>당신이 생각하는 이상적인 인간은?</h2><p>가장 가깝다고 생각하는 모습을 하나 선택해 주세요.</p><div class="choices" id="choices"></div><div><button class="btn primary" id="confirm-choice" disabled>선택 완료</button></div></div><footer>THE IDEAL · SELECTION</footer></section>
-<section class="screen" id="city"><div class="topbar"><span id="world-label">THE CITY</span><span id="npc-count">ENCOUNTER 1 / 5</span></div><div class="city-bg"></div><div class="game-area">
-<div class="npc-stage"><div class="npc" id="npc-sprite"></div></div>
-<div class="dialogue"><div class="speaker" id="speaker">시민</div><div class="dialogue-text" id="dialogue-text"></div><div class="dialogue-actions"><button class="btn primary" id="next-line">다음</button></div><div class="progress"><span id="progress-bar"></span></div></div></div><footer>대화를 읽고 다음을 눌러 진행하세요.</footer></section>
+<section class="screen" id="city">
+  <div class="topbar"><span id="world-label">THE CITY</span><span id="npc-count">시민 0 / 5</span></div>
+  <div class="explore-world">
+    <div class="pixel-sky"><span class="moon"></span><span class="cloud cloud-a"></span><span class="cloud cloud-b"></span></div>
+    <div class="city-backdrop">
+      <div class="building b-one"><i></i><i></i><i></i><i></i><b>HOTEL</b></div>
+      <div class="building b-two"><i></i><i></i><i></i><i></i><i></i><b>市役所</b></div>
+      <div class="building b-three"><i></i><i></i><i></i><i></i><b>BOOKS</b></div>
+      <div class="building b-four"><i></i><i></i><i></i><i></i><b>NO. 04</b></div>
+      <div class="tree tree-a"></div><div class="tree tree-b"></div>
+      <div class="lamp lamp-a"></div><div class="lamp lamp-b"></div>
+      <div class="road"><span class="road-mark"></span></div>
+      <div class="sidewalk"></div>
+      <div class="npc-marker n0" data-npc="0"><span class="npc-figure"><i></i></span><small>시민 01</small></div>
+      <div class="npc-marker n1" data-npc="1"><span class="npc-figure blue"><i></i></span><small>시민 02</small></div>
+      <div class="npc-marker n2" data-npc="2"><span class="npc-figure red"><i></i></span><small>시민 03</small></div>
+      <div class="npc-marker n3" data-npc="3"><span class="npc-figure green"><i></i></span><small>시민 04</small></div>
+      <div class="npc-marker n4" data-npc="4"><span class="npc-figure gray"><i></i></span><small>시민 05</small></div>
+      <div class="player" id="player"><span></span></div>
+      <div class="map-hint" id="map-hint">이동: 방향키 / WASD　　대화: NPC 가까이에서 SPACE 또는 NPC 클릭</div>
+    </div>
+  </div>
+  <div class="dialogue-layer" id="dialogue-layer" hidden>
+    <div class="dialogue-portrait"><div class="portrait-person"></div></div>
+    <div class="dialogue"><div class="speaker" id="speaker">시민</div><div class="dialogue-text" id="dialogue-text"></div><div class="dialogue-actions"><button class="btn primary" id="next-line">다음</button></div><div class="progress"><span id="progress-bar"></span></div></div>
+  </div>
+  <div class="city-bottom"><span id="city-message">도시를 둘러보고 사람들에게 말을 걸어보세요.</span><button class="btn" id="leave-city" disabled>다음 단계로</button></div>
+  <footer>THE IDEAL · CITY EXPLORATION</footer>
+</section>
 <section class="screen" id="final"><div class="city-bg"></div><div class="content"><div class="kicker">FINAL SELECTION</div><h2>이제 다시 생각해 봅시다.</h2><p>처음과 같은 질문입니다. 지금 당신이 생각하는 이상적인 인간은 어떤 사람인가요?</p><div class="choices" id="final-choices"></div><button class="btn primary" id="confirm-final" disabled>선택 완료</button></div><footer>THE IDEAL · 04 / RECONSIDER</footer></section>
 <section class="screen" id="reflection"><div class="city-bg"></div><div class="content"><div class="kicker">REFLECTION</div><h2>당신의 선택을 돌아보세요.</h2><div class="panel" id="summary"></div>
 <p>대화를 거친 뒤, 처음의 선택과 지금의 선택을 비교하며 떠오른 생각을 자유롭게 적어 주세요.</p><textarea id="reflection-text" placeholder="무엇이 생각을 바꾸거나 더 확신하게 만들었나요? 사회가 기대하는 모습과 내가 원하는 모습은 같았나요?"></textarea>
@@ -133,18 +228,25 @@ const dialogues=[
 ]
 ];
 let mode="orwell",first=-1,chosen=-1,group=0,encounter=0,line=0;
+let visited=new Set(), activeNpc=null, playerX=46, playerY=14, dialogueOpen=false;
 const $=id=>document.getElementById(id);
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");document.body.className=mode==="huxley"?"mode-huxley":"mode-orwell"}
 function buildChoices(target,selected,onPick){const el=$(target);el.innerHTML="";ideals.forEach((v,i)=>{const b=document.createElement("button");b.className="choice"+(selected===i?" selected":"");b.innerHTML="<strong>"+(i+1)+". "+v[0]+"</strong><span>"+v[1]+"</span>";b.onclick=()=>onPick(i);el.appendChild(b)})}
 $("start").onclick=()=>show("mode");
 document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$("selection-kicker").textContent="FIRST SELECTION · "+mode.toUpperCase();show("selection");renderInitial()});
 function renderInitial(){buildChoices("choices",chosen,i=>{chosen=i;renderInitial();$("confirm-choice").disabled=false})}
-$("confirm-choice").onclick=()=>{first=chosen;group=ideals[first]?first:0;encounter=0;line=0;show("city");renderDialogue()};
-function renderDialogue(){const item=dialogues[group][encounter];$("speaker").textContent=item[0];$("dialogue-text").textContent=item[1][line];$("npc-count").textContent="ENCOUNTER "+(encounter+1)+" / 5";$("world-label").textContent=mode==="orwell"?"ORWELL · 감시와 질서":"HUXLEY · 안정과 만족";$("npc-sprite").className="npc"+(encounter%2?" alt":"");const total=dialogues[group].reduce((n,x)=>n+x[1].length,0);let done=dialogues[group].slice(0,encounter).reduce((n,x)=>n+x[1].length,0)+line;$("progress-bar").style.width=(done/total*100)+"%";$("next-line").textContent=line<item[1].length-1?"다음":"다음 인물"}
-$("next-line").onclick=()=>{const item=dialogues[group][encounter];if(line<item[1].length-1){line++}else if(encounter<4){encounter++;line=0}else{show("final");renderFinal();return}renderDialogue()};
+$("confirm-choice").onclick=()=>{first=chosen;group=ideals[first]?first:0;encounter=0;line=0;visited=new Set();activeNpc=null;playerX=46;playerY=14;show("city");$("dialogue-layer").hidden=true;$("leave-city").disabled=true;$("city-message").textContent="도시를 둘러보고 사람들에게 말을 걸어보세요.";updatePlayer();$("npc-count").textContent="대화한 시민 0 / 5";};
+function renderDialogue(){const item=dialogues[group][activeNpc];$("speaker").textContent=item[0];let extra=mode==="orwell"?(activeNpc===0?"\n\n[거리의 전광판에는 오늘의 모범 시민 기준이 반복해서 표시되고 있다.]":activeNpc===2?"\n\n[주변의 감시 카메라가 조용히 방향을 바꾼다.]":""):(activeNpc===0?"\n\n[거리의 스피커에서 모두의 만족을 기원하는 부드러운 안내 방송이 흘러나온다.]":activeNpc===2?"\n\n[광고판에는 걱정 없는 삶이 가장 좋은 삶이라는 문구가 떠 있다.]":"");$("dialogue-text").textContent=item[1][line]+(line===item[1].length-1?extra:"");$("npc-count").textContent="대화한 시민 "+visited.size+" / 5";$("world-label").textContent=mode==="orwell"?"ORWELL · 감시와 질서":"HUXLEY · 안정과 만족";const total=dialogues[group].reduce((n,x)=>n+x[1].length,0);let done=dialogues[group].slice(0,activeNpc).reduce((n,x)=>n+x[1].length,0)+line;$("progress-bar").style.width=(done/total*100)+"%";$("next-line").textContent=line<item[1].length-1?"다음":"대화 마치기"}
+$("next-line").onclick=()=>{const item=dialogues[group][activeNpc];if(line<item[1].length-1){line++;renderDialogue()}else{visited.add(activeNpc);$("dialogue-layer").hidden=true;dialogueOpen=false;document.querySelector('[data-npc="'+activeNpc+'"]').classList.add("visited");$("npc-count").textContent="대화한 시민 "+visited.size+" / 5";$("city-message").textContent=visited.size===5?"모든 시민과 대화했습니다. 이제 다음 단계로 이동할 수 있습니다.":"다른 시민에게도 말을 걸어보세요.";if(visited.size===5)$("leave-city").disabled=false;}};
 function renderFinal(){buildChoices("final-choices",chosen,i=>{chosen=i;renderFinal();$("confirm-final").disabled=false})}
 $("confirm-final").onclick=()=>{const changed=first!==chosen;$("summary").innerHTML="<div class='result'><b>처음 선택</b><br>"+ideals[first][0]+"</div><div class='result'><b>최종 선택</b><br>"+ideals[chosen][0]+"</div><p>"+(changed?"처음과 다른 선택을 했습니다.":"처음의 선택을 유지했습니다.")+"</p><p class='small'>선택의 변화 여부만으로 생각의 변화를 판단할 수는 없습니다. 선택을 유지했더라도 이유나 확신은 달라졌을 수 있습니다.</p>";show("reflection")};
 $("finish").onclick=()=>{const text=$("reflection-text").value.trim();const data="THE IDEAL — REFLECTION\n세계: "+mode.toUpperCase()+"\n처음 선택: "+ideals[first][0]+"\n최종 선택: "+ideals[chosen][0]+"\n\n생각 기록:\n"+(text||"(작성하지 않음)");localStorage.setItem("the-ideal-reflection",data);$("saved").hidden=false;$("saved").innerHTML="<b>기록이 이 브라우저에 저장되었습니다.</b><p class='small'>아래 내용을 복사해 별도로 보관할 수 있습니다.</p><textarea readonly id='copy-area'></textarea><button class='btn' id='copy-btn'>내용 복사</button>";$("copy-area").value=data;$("copy-btn").onclick=async()=>{try{await navigator.clipboard.writeText(data);$("copy-btn").textContent="복사 완료"}catch(e){$("copy-area").select();document.execCommand("copy");$("copy-btn").textContent="복사 완료"}}};
-</script>
+
+function updatePlayer(){$("player").style.left=playerX+"%";$("player").style.bottom=playerY+"%";}
+function interactNpc(i){if(dialogueOpen||visited.has(i))return;const el=document.querySelector('[data-npc="'+i+'"]');const npcX=parseFloat(el.style.left||getComputedStyle(el).left);activeNpc=i;line=0;dialogueOpen=true;$("dialogue-layer").hidden=false;renderDialogue();}
+document.querySelectorAll(".npc-marker").forEach(el=>el.addEventListener("click",()=>interactNpc(Number(el.dataset.npc))));
+document.addEventListener("keydown",e=>{if(!$("city").classList.contains("active")||dialogueOpen)return;const key=e.key.toLowerCase();let moved=false;if(["arrowleft","a"].includes(key)){playerX=Math.max(2,playerX-3);moved=true;}if(["arrowright","d"].includes(key)){playerX=Math.min(94,playerX+3);moved=true;}if(["arrowup","w"].includes(key)){playerY=Math.min(29,playerY+2);moved=true;}if(["arrowdown","s"].includes(key)){playerY=Math.max(5,playerY-2);moved=true;}if(moved){e.preventDefault();updatePlayer();}if(key===" "||key==="enter"){e.preventDefault();let nearest=-1,dist=999;document.querySelectorAll(".npc-marker").forEach(el=>{const x=parseFloat(el.dataset.npc)*18+12;const d=Math.abs(playerX-x);if(d<dist){dist=d;nearest=Number(el.dataset.npc);}});if(dist<17)interactNpc(nearest);else $("city-message").textContent="시민 가까이 이동한 뒤 SPACE를 눌러 대화하세요."; }});
+$("leave-city").onclick=()=>{if(visited.size===5){show("final");renderFinal();}};
+\n</script>
 </body>
 </html>
