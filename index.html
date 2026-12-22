@@ -57,7 +57,8 @@ footer{position:relative;z-index:2;padding:12px 22px;color:#879398;font-size:11p
 @media(max-width:620px){.choices{grid-template-columns:1fr}.screen{min-height:calc(100vh - 24px)}#app{padding:12px}.npc-stage{min-height:150px}.npc{transform:scale(.8);transform-origin:bottom}.topbar{font-size:10px}}
 
 /* --- THE IDEAL: pixel city redesign --- */
-.touch-pad{position:absolute;z-index:12;right:12px;bottom:12px;display:grid;grid-template-columns:42px 42px 42px;grid-template-rows:38px 38px;gap:4px}.touch-pad button{background:#101820dd;color:#f1e6c5;border:2px solid #a99e7b;font-size:15px;touch-action:none;user-select:none}.touch-pad button[data-move="up"]{grid-column:2;grid-row:1}.touch-pad button[data-move="left"]{grid-column:1;grid-row:2}.touch-pad button[data-move="down"]{grid-column:2;grid-row:2}.touch-pad button[data-move="right"]{grid-column:3;grid-row:2}.npc-marker{touch-action:manipulation}.dialogue-layer[hidden]{display:none!important}\n.npc-marker.visited{opacity:.42;filter:grayscale(1)}.npc-marker.visited:after{content:"✓";position:absolute;top:-10px;right:0;color:#e6d49c;background:#17232b;border:1px solid #e6d49c;padding:1px 4px;font-size:10px}
+.touch-pad{position:absolute;z-index:12;right:12px;bottom:12px;display:grid;grid-template-columns:42px 42px 42px;grid-template-rows:38px 38px;gap:4px}.touch-pad button{background:#101820dd;color:#f1e6c5;border:2px solid #a99e7b;font-size:15px;touch-action:none;user-select:none}.touch-pad button[data-move="up"]{grid-column:2;grid-row:1}.touch-pad button[data-move="left"]{grid-column:1;grid-row:2}.touch-pad button[data-move="down"]{grid-column:2;grid-row:2}.touch-pad button[data-move="right"]{grid-column:3;grid-row:2}.npc-marker{touch-action:manipulation}.dialogue-layer[hidden]{display:none!important}
+.npc-marker.visited{opacity:.42;filter:grayscale(1)}.npc-marker.visited:after{content:"✓";position:absolute;top:-10px;right:0;color:#e6d49c;background:#17232b;border:1px solid #e6d49c;padding:1px 4px;font-size:10px}
 :root{--pixel-line:#17202a;--pixel-gold:#e4c982}
 .screen{border:4px solid #29343a;box-shadow:0 0 0 4px #111820,0 24px 70px #0009}
 .city-bg{background:linear-gradient(#273d50 0 62%,#46505a 62%)}
@@ -125,7 +126,78 @@ footer{position:relative;z-index:2;padding:12px 22px;color:#879398;font-size:11p
 .mode-huxley .npc-marker small{background:#6c6c58}
 .mode-huxley .map-hint{background:#5e5b4cdd}
 @media(max-width:620px){.explore-world{min-height:390px}.building{transform:scale(.75);transform-origin:bottom}.b-two{left:20%}.b-three{right:17%}.npc-marker{transform:scale(.8);transform-origin:bottom}.n0{left:4%}.n1{left:23%}.n2{left:43%}.n3{left:63%}.n4{left:82%}.map-hint{font-size:8px}.dialogue-layer{padding:8px;gap:8px;bottom:52px}.dialogue-portrait{display:none}.dialogue{padding:12px;min-height:145px}.city-bottom{font-size:9px}}
-\n</style>
+
+
+/* FINAL VISUAL PASS — clear daytime palette and fine pixel details */
+:root{--ink:#263d40;--muted:#5b716d;--accent:#9a7947}
+body{background:#dce6df;color:#263d40}
+#app{padding:12px}
+.screen{background:#d7e4dc;border:3px solid #526b66;box-shadow:0 14px 42px #263b3530}
+.content p{color:#405b58}
+#intro .city-bg,#mode .city-bg,#selection .city-bg,#final .city-bg,#reflection .city-bg{background:linear-gradient(#a9d5d8 0%,#d8e1ce 62%,#84988a 62%,#65766e 100%)}
+#intro .city-bg:before,#mode .city-bg:before,#selection .city-bg:before,#final .city-bg:before,#reflection .city-bg:before{opacity:.55;filter:brightness(1.8)}
+#intro .panel{background:#f3f0dfed;color:#344d4a;border:2px solid #7f998c;box-shadow:5px 5px 0 #4d655833}
+#intro p{color:#405b58}
+#intro h1{color:#354f4b;text-shadow:3px 3px 0 #f0e8cf}
+.kicker{color:#718b72}
+.btn{background:#f0eddf;color:#304b48;border:2px solid #82988b;box-shadow:2px 2px 0 #425b5033}
+.btn.primary{background:#d9bd78;color:#34463e;border-color:#a58c55}
+.choice{background:#f0f1e7;color:#344d4a;border:2px solid #a1b0a0;box-shadow:2px 2px 0 #425b5033}
+.choice strong{color:#8a7045}.choice span{color:#506763}
+.topbar,.city-bottom{background:#526d67;color:#f6f0dc;border-color:#aab9a8}
+.explore-world{height:clamp(390px,58vh,560px);min-height:390px;flex:none;overflow-x:auto;overflow-y:hidden;background:#b5d8d5;overscroll-behavior-x:contain;touch-action:pan-x}
+.world-track{height:100%;min-height:390px;width:2600px;overflow:hidden;image-rendering:pixelated}
+.pixel-sky{height:64%;inset:0 auto auto 0;width:2600px;background:linear-gradient(#a5d5dc 0%,#cde2d2 70%,#f0dfb4 100%)}
+.sun{width:54px;height:54px;left:190px;top:58px;background:#fff0bd;box-shadow:0 0 0 10px #fff0bd33,0 0 32px #fff0bd66}
+.cloud{background:#f4f2df;opacity:.9;box-shadow:18px -10px 0 -2px #f4f2df,38px 0 0 #f4f2df}
+.distant-skyline{height:145px;opacity:.6;background:repeating-linear-gradient(90deg,transparent 0 55px,#8eaaa2 55px 112px,transparent 112px 150px)}
+.city-backdrop{width:2600px;height:100%;background:linear-gradient(transparent 0 45%,#b4c4ae 45% 60%,#72877b 60% 100%)}
+.building{bottom:40%;border:3px solid #667b72;background:#d4d5c6;box-shadow:4px 4px 0 #51665a44;grid-template-columns:repeat(3,17px);gap:10px}
+.building i{width:17px;height:22px;background:#91b8b7;border:2px solid #799b96;box-shadow:inset 0 0 0 2px #c9dfd3}
+.building b{color:#637a6e}
+.b-one{left:55px;height:195px;width:190px}.b-two{left:570px;height:240px;width:225px}.b-three{left:1190px;height:190px;width:205px}.b-four{left:1880px;height:225px;width:225px}
+.tree{bottom:39%;width:13px;height:76px;background:#805d4d}
+.tree:before{width:78px;height:70px;left:-33px;top:-52px;background:#719b75;border:3px solid #5d8064;box-shadow:10px -13px 0 #8bb184,-11px 8px 0 #5e8969,22px 6px 0 -5px #9cba83}
+.tree-a{left:390px}.tree-b{left:980px}.tree-c{left:1580px}
+.lamp{background:#64766d}.lamp:before{background:#f3e7bd;box-shadow:0 0 10px #fff0bd66}
+.road{height:39%;background:linear-gradient(#929d91,#75847a);border-top:6px solid #d0cbb5}
+.road-mark{border-color:#eee8cf;opacity:.7}
+.sidewalk{background:repeating-linear-gradient(90deg,#d0cdb9 0 54px,#9eaa9c 54px 58px);border-top:1px solid #87998c}
+.street-prop.bench{left:860px;width:82px;height:9px;background:#987a59;box-shadow:0 12px 0 -2px #5d685e,10px 12px 0 -2px #5d685e}
+.street-prop.vending{left:1450px;width:39px;height:68px;background:#8bb4ae;border:3px solid #627f78;box-shadow:inset 0 0 0 5px #c4d9c6}
+.npc-marker{bottom:23%;width:70px;height:120px;transform-origin:bottom center}
+.npc-marker:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.npc-marker small{background:#f2efdf;color:#435b53;border:1px solid #9aab9b;font-size:9px}
+.npc-figure{width:38px;height:48px;border:2px solid #394f4b;box-shadow:2px 2px 0 #344b4233}
+.npc-figure:before{left:5px;top:-27px;width:23px;height:24px;background:#c99e7c;border:2px solid #394f4b}
+.npc-figure:after{left:5px;top:-25px;width:23px;height:20px;background:#101820;filter:blur(4px);opacity:1}
+.npc-figure i{background:#405650;box-shadow:16px 0 #405650}
+.player{bottom:14%;width:32px;height:48px;background:#d7bd83;border:2px solid #405650;box-shadow:2px 2px 0 #344b4233}
+.player:before{left:4px;top:-25px;width:20px;height:22px;background:#d2a987;border:2px solid #405650}
+.player:after{left:4px;top:-23px;width:20px;height:18px;background:#111820;filter:blur(3px)}
+.player span{background:#405650;box-shadow:15px 0 #405650}
+.map-hint{background:#f3f0dfed;color:#435b53;border:1px solid #9aab9b}
+.touch-pad button{background:#f3f0dfed;color:#435b53;border:2px solid #82988b;border-radius:2px}
+.dialogue-layer{background:linear-gradient(transparent,#314944dd 25%)}
+.dialogue{background:#f4f1e4;color:#344d4a;border:3px solid #8da294;box-shadow:5px 5px 0 #31494455}
+.dialogue-text{color:#344d4a}.speaker{color:#8b7045}
+.dialogue-portrait{background:#c8d8c7;border-color:#8da294}
+.portrait-person{background:#9b8269;border-color:#405650}
+.portrait-person:before{background:#c99e7c;border-color:#405650}
+.mode-orwell .pixel-sky{background:linear-gradient(#91b4bd,#d0d9c9 90%)}
+.mode-orwell .building{filter:saturate(.72) brightness(.9)}
+.mode-huxley .pixel-sky{background:linear-gradient(#b9d9c8,#f0dfb0 90%)}
+.mode-huxley .building{filter:saturate(.9) brightness(1.06)}
+.world-track.time-afternoon .pixel-sky{background:linear-gradient(#8fc3d0,#f0dcae 88%)}
+.world-track.time-sunset .pixel-sky{background:linear-gradient(#d98d88,#f2bd91 88%)}
+.world-track.time-evening .pixel-sky{background:linear-gradient(#8292a0,#c8a69a 88%)}
+.world-track.time-night .pixel-sky{background:linear-gradient(#344b66,#788b99 88%)}
+.world-track.time-night .building{filter:brightness(.82)}
+.world-track.time-night .building i{background:#f0d995;box-shadow:0 0 8px #f0d99588}
+.world-track.time-night .road{background:linear-gradient(#657178,#45545a)}
+@media(max-width:620px){#app{padding:0}.screen{min-height:100vh;border-width:2px}.explore-world{height:55vh;min-height:360px}.world-track{min-height:360px}.dialogue-layer{bottom:52px}.touch-pad{transform:scale(.92);transform-origin:bottom right}.map-hint{max-width:46%;font-size:9px}}
+
+</style>
 </head>
 <body>
 <div id="app">
@@ -148,7 +220,7 @@ footer{position:relative;z-index:2;padding:12px 22px;color:#879398;font-size:11p
 <div class="city-backdrop">
 <div class="building b-one"><i></i><i></i><i></i><i></i><i></i><i></i><b>HOTEL</b></div><div class="building b-two"><i></i><i></i><i></i><i></i><i></i><i></i><b>市役所</b></div><div class="building b-three"><i></i><i></i><i></i><i></i><i></i><i></i><b>BOOKS</b></div><div class="building b-four"><i></i><i></i><i></i><i></i><i></i><i></i><b>MARKET</b></div>
 <div class="tree tree-a"></div><div class="tree tree-b"></div><div class="tree tree-c"></div><div class="lamp lamp-a"></div><div class="lamp lamp-b"></div><div class="lamp lamp-c"></div><div class="road"><span class="road-mark"></span></div><div class="sidewalk"></div><div class="street-prop bench"></div><div class="street-prop vending"></div>
-<div class="npc-marker" data-npc="0" style="left:330px"><span class="npc-figure"><i></i></span><small>시민 01</small></div><div class="npc-marker" data-npc="1" style="left:760px"><span class="npc-figure blue"><i></i></span><small>시민 02</small></div><div class="npc-marker" data-npc="2" style="left:1190px"><span class="npc-figure red"><i></i></span><small>시민 03</small></div><div class="npc-marker" data-npc="3" style="left:1630px"><span class="npc-figure green"><i></i></span><small>시민 04</small></div><div class="npc-marker" data-npc="4" style="left:2040px"><span class="npc-figure gray"><i></i></span><small>시민 05</small></div>
+<div class="npc-marker" data-npc="0" style="left:390px"><span class="npc-figure"><i></i></span><small>시민 01</small></div><div class="npc-marker" data-npc="1" style="left:850px"><span class="npc-figure blue"><i></i></span><small>시민 02</small></div><div class="npc-marker" data-npc="2" style="left:1320px"><span class="npc-figure red"><i></i></span><small>시민 03</small></div><div class="npc-marker" data-npc="3" style="left:1800px"><span class="npc-figure green"><i></i></span><small>시민 04</small></div><div class="npc-marker" data-npc="4" style="left:2260px"><span class="npc-figure gray"><i></i></span><small>시민 05</small></div>
 </div><div class="player" id="player"><span></span></div></div>
 <div class="map-hint" id="map-hint">◀ ▶ 이동 · NPC 가까이에서 SPACE / 터치</div><div class="touch-pad" aria-label="이동 버튼"><button type="button" data-move="up">▲</button><button type="button" data-move="left">◀</button><button type="button" data-move="down">▼</button><button type="button" data-move="right">▶</button></div></div>
   <div class="dialogue-layer" id="dialogue-layer" hidden>
@@ -227,14 +299,28 @@ $("start").onclick=()=>show("mode");
 document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$("selection-kicker").textContent="FIRST SELECTION · "+mode.toUpperCase();show("selection");renderInitial()});
 function renderInitial(){buildChoices("choices",chosen,i=>{chosen=i;renderInitial();$("confirm-choice").disabled=false})}
 $("confirm-choice").onclick=()=>{first=chosen;group=ideals[first]?first:0;encounter=0;line=0;visited=new Set();activeNpc=null;playerX=90;playerY=14;setTime(0);$("world-viewport").scrollLeft=0;show("city");$("dialogue-layer").hidden=true;$("leave-city").disabled=true;$("city-message").textContent="도시를 둘러보고 사람들에게 말을 걸어보세요.";updatePlayer();$("npc-count").textContent="대화한 시민 0 / 5";};
-function renderDialogue(){const item=dialogues[group][activeNpc];$("speaker").textContent=item[0];let extra=mode==="orwell"?(activeNpc===0?"\n\n[거리의 전광판에는 오늘의 모범 시민 기준이 반복해서 표시되고 있다.]":activeNpc===2?"\n\n[주변의 감시 카메라가 조용히 방향을 바꾼다.]":""):(activeNpc===0?"\n\n[거리의 스피커에서 모두의 만족을 기원하는 부드러운 안내 방송이 흘러나온다.]":activeNpc===2?"\n\n[광고판에는 걱정 없는 삶이 가장 좋은 삶이라는 문구가 떠 있다.]":"");$("dialogue-text").textContent=item[1][line]+(line===item[1].length-1?extra:"");$("npc-count").textContent="대화한 시민 "+visited.size+" / 5";$("world-label").textContent=mode==="orwell"?"ORWELL · 감시와 질서":"HUXLEY · 안정과 만족";const total=dialogues[group].reduce((n,x)=>n+x[1].length,0);let done=dialogues[group].slice(0,activeNpc).reduce((n,x)=>n+x[1].length,0)+line;$("progress-bar").style.width=(done/total*100)+"%";$("next-line").textContent=line<item[1].length-1?"다음":"대화 마치기"}
+function renderDialogue(){const item=dialogues[group][activeNpc];$("speaker").textContent=item[0];let extra=mode==="orwell"?(activeNpc===0?"
+
+[거리의 전광판에는 오늘의 모범 시민 기준이 반복해서 표시되고 있다.]":activeNpc===2?"
+
+[주변의 감시 카메라가 조용히 방향을 바꾼다.]":""):(activeNpc===0?"
+
+[거리의 스피커에서 모두의 만족을 기원하는 부드러운 안내 방송이 흘러나온다.]":activeNpc===2?"
+
+[광고판에는 걱정 없는 삶이 가장 좋은 삶이라는 문구가 떠 있다.]":"");$("dialogue-text").textContent=item[1][line]+(line===item[1].length-1?extra:"");$("npc-count").textContent="대화한 시민 "+visited.size+" / 5";$("world-label").textContent=(mode==="orwell"?"ORWELL":"HUXLEY")+" · "+timeNames[timeStage];const total=dialogues[group].reduce((n,x)=>n+x[1].length,0);let done=dialogues[group].slice(0,activeNpc).reduce((n,x)=>n+x[1].length,0)+line;$("progress-bar").style.width=(done/total*100)+"%";$("next-line").textContent=line<item[1].length-1?"다음":"대화 마치기"}
 $("next-line").onclick=()=>{const item=dialogues[group][activeNpc];if(line<item[1].length-1){line++;renderDialogue()}else{visited.add(activeNpc);$("dialogue-layer").hidden=true;dialogueOpen=false;document.querySelector('[data-npc="'+activeNpc+'"]').classList.add("visited");$("npc-count").textContent="대화한 시민 "+visited.size+" / 5";$("city-message").textContent=visited.size===5?"모든 시민과 대화했습니다. 이제 다음 단계로 이동할 수 있습니다.":"다른 시민에게도 말을 걸어보세요.";if(visited.size===5)$("leave-city").disabled=false;}};
 function renderFinal(){buildChoices("final-choices",chosen,i=>{chosen=i;renderFinal();$("confirm-final").disabled=false})}
 $("confirm-final").onclick=()=>{const changed=first!==chosen;$("summary").innerHTML="<div class='result'><b>처음 선택</b><br>"+ideals[first][0]+"</div><div class='result'><b>최종 선택</b><br>"+ideals[chosen][0]+"</div><p>"+(changed?"처음과 다른 선택을 했습니다.":"처음의 선택을 유지했습니다.")+"</p><p class='small'>선택의 변화 여부만으로 생각의 변화를 판단할 수는 없습니다. 선택을 유지했더라도 이유나 확신은 달라졌을 수 있습니다.</p>";show("reflection")};
-$("finish").onclick=()=>{const text=$("reflection-text").value.trim();const data="THE IDEAL — REFLECTION\n세계: "+mode.toUpperCase()+"\n처음 선택: "+ideals[first][0]+"\n최종 선택: "+ideals[chosen][0]+"\n\n생각 기록:\n"+(text||"(작성하지 않음)");localStorage.setItem("the-ideal-reflection",data);$("saved").hidden=false;$("saved").innerHTML="<b>기록이 이 브라우저에 저장되었습니다.</b><p class='small'>아래 내용을 복사해 별도로 보관할 수 있습니다.</p><textarea readonly id='copy-area'></textarea><button class='btn' id='copy-btn'>내용 복사</button>";$("copy-area").value=data;$("copy-btn").onclick=async()=>{try{await navigator.clipboard.writeText(data);$("copy-btn").textContent="복사 완료"}catch(e){$("copy-area").select();document.execCommand("copy");$("copy-btn").textContent="복사 완료"}}};
+$("finish").onclick=()=>{const text=$("reflection-text").value.trim();const data="THE IDEAL — REFLECTION
+세계: "+mode.toUpperCase()+"
+처음 선택: "+ideals[first][0]+"
+최종 선택: "+ideals[chosen][0]+"
 
-function updatePlayer(){$("player").style.left=playerX+"px";$("player").style.bottom=playerY+"%";const v=$("world-viewport");v.scrollTo({left:Math.max(0,Math.min(playerX-v.clientWidth*.42,2400-v.clientWidth)),behavior:"smooth"});}
-function movePlayer(d){if(dialogueOpen)return;if(d==="left")playerX=Math.max(20,playerX-38);if(d==="right")playerX=Math.min(2330,playerX+38);if(d==="up")playerY=Math.min(28,playerY+2);if(d==="down")playerY=Math.max(8,playerY-2);updatePlayer();}
+생각 기록:
+"+(text||"(작성하지 않음)");localStorage.setItem("the-ideal-reflection",data);$("saved").hidden=false;$("saved").innerHTML="<b>기록이 이 브라우저에 저장되었습니다.</b><p class='small'>아래 내용을 복사해 별도로 보관할 수 있습니다.</p><textarea readonly id='copy-area'></textarea><button class='btn' id='copy-btn'>내용 복사</button>";$("copy-area").value=data;$("copy-btn").onclick=async()=>{try{await navigator.clipboard.writeText(data);$("copy-btn").textContent="복사 완료"}catch(e){$("copy-area").select();document.execCommand("copy");$("copy-btn").textContent="복사 완료"}}};
+
+function updatePlayer(){$("player").style.left=playerX+"px";$("player").style.bottom=playerY+"%";const v=$("world-viewport");v.scrollTo({left:Math.max(0,Math.min(playerX-v.clientWidth*.42,2600-v.clientWidth)),behavior:"smooth"});}
+function movePlayer(d){if(dialogueOpen)return;if(d==="left")playerX=Math.max(20,playerX-38);if(d==="right")playerX=Math.min(2530,playerX+38);if(d==="up")playerY=Math.min(28,playerY+2);if(d==="down")playerY=Math.max(8,playerY-2);updatePlayer();}
 document.querySelectorAll("[data-move]").forEach(btn=>{const d=btn.dataset.move;let timer=null;const stop=()=>{if(timer){clearInterval(timer);timer=null;}};btn.addEventListener("pointerdown",e=>{e.preventDefault();movePlayer(d);timer=setInterval(()=>movePlayer(d),115);});["pointerup","pointercancel","pointerleave"].forEach(ev=>btn.addEventListener(ev,stop));btn.addEventListener("click",e=>e.preventDefault());});
 function interactNpc(i){if(dialogueOpen||visited.has(i))return;const npc=document.querySelector('[data-npc="'+i+'"]');if(Math.abs(playerX-parseFloat(npc.style.left))>155){$("city-message").textContent="그 사람에게 가까이 다가가 보세요.";return;}activeNpc=i;line=0;dialogueOpen=true;$("dialogue-layer").hidden=false;renderDialogue();}
 document.querySelectorAll(".npc-marker").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();interactNpc(Number(el.dataset.npc));}));
@@ -243,49 +329,4 @@ setInterval(()=>{if($("city").classList.contains("active"))setTime((timeStage+1)
 $("leave-city").onclick=()=>{if(visited.size===5){show("final");renderFinal();}};
 </script>
 </body>
-</html/* Brighter, detailed side-scrolling pixel city */
-body{background:#d4ded8;color:#25383c}.screen{background:#c6d9d3;border:3px solid #354b50;box-shadow:0 14px 45px #263c4030}
-.city-bg{background:linear-gradient(#a9d4d7 0 60%,#829d8e 60%)}.city-bg:before{opacity:.45;filter:brightness(1.7)}.city-bg:after{opacity:.8;filter:brightness(1.4)}
-#intro .panel{background:#f0eee0ed;color:#31484a;border:2px solid #526d68;box-shadow:5px 5px 0 #405d5940}
-#intro p,.content p{color:#40575a}.kicker{color:#52756e}
-.btn{background:#e8e5d5;color:#263d40;border:2px solid #607b73;box-shadow:2px 2px 0 #52665b33}.btn.primary{background:#d5b96e;color:#293b3a;border-color:#9c8249}
-.choice{background:#edf0e6;color:#31484a;border:2px solid #81958a;box-shadow:2px 2px 0 #52665b33}.choice span{color:#526765}.choice strong{color:#8b7040}
-.topbar,.city-bottom{background:#354e50;color:#f2f0dc;border-color:#a5b9a8}
-.explore-world{position:relative;z-index:1;flex:1;min-height:430px;overflow-x:auto;overflow-y:hidden;background:#a9d4d7;scrollbar-color:#819c8d #d4ded8;scrollbar-width:thin}
-.world-track{position:relative;width:2400px;height:100%;min-height:430px;overflow:hidden}
-.pixel-sky{position:absolute;inset:0 0 42%;width:2400px;background:linear-gradient(#9ed2d6,#e8e2bd 88%);overflow:hidden}
-.sun{position:absolute;left:170px;top:54px;width:58px;height:58px;border-radius:50%;background:#fff0bd;box-shadow:0 0 0 12px #fff0bd30,0 0 45px #fff0bd77}
-.cloud{position:absolute;width:105px;height:18px;background:#f5f3df;opacity:.85;top:80px;box-shadow:22px -13px 0 -2px #f5f3df,48px 0 0 #f5f3df}.cloud-a{left:510px}.cloud-b{left:1420px;top:125px;transform:scale(.8)}
-.distant-skyline{position:absolute;bottom:0;left:0;width:2400px;height:115px;background:repeating-linear-gradient(90deg,transparent 0 90px,#8fb1aa 90px 145px,transparent 145px 190px);opacity:.65}
-.city-backdrop{position:absolute;inset:0;width:2400px;background:linear-gradient(transparent 0 42%,#a7b7a6 42% 58%,#657b70 58% 100%);overflow:hidden}
-.building{position:absolute;bottom:40%;background:#d0d0c1;border:3px solid #596c68;box-shadow:4px 4px 0 #52645b55;display:grid;grid-template-columns:repeat(3,18px);gap:12px;padding:18px 16px 32px}
-.building i{width:18px;height:22px;background:#8eafb0;border:2px solid #6f8986}.building b{color:#536b65}
-.b-one{left:70px;height:190px;width:190px}.b-two{left:520px;height:235px;width:220px;background:#c3c9bc}.b-three{left:1110px;height:180px;width:200px}.b-four{left:1770px;height:220px;width:220px}
-.tree{position:absolute;bottom:39%;width:15px;height:75px;background:#795b4b;z-index:1}.tree:before{content:"";position:absolute;width:82px;height:68px;left:-34px;top:-48px;background:#789b79;box-shadow:8px -13px 0 #8eae85,-10px 8px 0 #648b70;border:3px solid #58785e}
-.tree-a{left:390px}.tree-b{left:950px;transform:scale(.85)}.tree-c{left:1510px;transform:scale(1.1)}
-.lamp{position:absolute;bottom:38%;width:4px;height:105px;background:#52645f;z-index:2}.lamp:before{content:"";position:absolute;top:-5px;left:-5px;width:15px;height:10px;background:#f3e7b9;box-shadow:0 0 10px #fff0bd88}.lamp-a{left:470px}.lamp-b{left:1050px}.lamp-c{left:1690px}
-.road{position:absolute;bottom:0;left:0;right:0;height:39%;background:linear-gradient(#8e9990,#65746d);border-top:6px solid #c4c4ad}.road-mark{top:56%;border-color:#e8e4c9}
-.sidewalk{position:absolute;bottom:38%;height:5%;left:0;right:0;background:repeating-linear-gradient(90deg,#c7c6b1 0 55px,#8a9b8e 55px 58px)}
-.street-prop{position:absolute;bottom:43%;z-index:3}.bench{left:850px;width:75px;height:10px;background:#826e58;box-shadow:0 12px 0 -3px #5b6258}.vending{left:1430px;width:35px;height:65px;background:#7a9d9a;border:3px solid #536e6b;box-shadow:inset 0 0 0 5px #a8c6bb}
-.npc-marker{position:absolute;z-index:5;bottom:24%;width:65px;height:115px;display:flex;flex-direction:column;align-items:center;cursor:pointer;touch-action:manipulation}
-.npc-marker small{font-size:10px;color:#344c4b;background:#f0edda;border:1px solid #83958a;padding:3px 6px}
-.npc-figure{position:relative;width:38px;height:50px;background:#b78c6e;border:2px solid #344a4a;box-shadow:2px 2px 0 #52645b55}
-.npc-figure:before{content:"";position:absolute;left:5px;top:-27px;width:23px;height:24px;background:#c99e7c;border:2px solid #344a4a;border-radius:2px}
-.npc-figure:after{content:"";position:absolute;left:5px;top:-25px;width:23px;height:20px;background:#111820;filter:blur(3px);opacity:.96}
-.npc-figure i{position:absolute;bottom:-16px;left:3px;width:10px;height:16px;background:#354b50;box-shadow:16px 0 #354b50}
-.npc-figure.blue{background:#6f9294}.npc-figure.red{background:#a8796b}.npc-figure.green{background:#789477}.npc-figure.gray{background:#8c9290}
-.player{position:absolute;z-index:8;bottom:14%;left:90px;width:31px;height:45px;background:#d6b878;border:2px solid #354b50;box-shadow:3px 3px 0 #52645b55;transition:left .09s}
-.player:before{content:"";position:absolute;left:4px;top:-25px;width:19px;height:21px;background:#d3a987;border:2px solid #354b50}.player:after{content:"";position:absolute;left:4px;top:-23px;width:19px;height:17px;background:#4c5149;opacity:.9}
-.player span{position:absolute;left:3px;bottom:-14px;width:9px;height:14px;background:#40575a;box-shadow:14px 0 #40575a}
-.map-hint{position:absolute;bottom:9px;left:10px;background:#f0eddaee;color:#40575a;border:1px solid #8b9b8d;padding:7px 9px;font-size:10px;z-index:10}
-.touch-pad{right:12px;bottom:12px;grid-template-columns:44px 44px 44px;grid-template-rows:40px 40px}.touch-pad button{background:#f0eddaee;color:#40575a;border:2px solid #82968b;border-radius:3px}
-.dialogue-layer{background:linear-gradient(transparent,#263b3be8 20%)}.dialogue{background:#f1efe1;color:#344c4b;border:3px solid #84978b;box-shadow:5px 5px 0 #263b3b55}.dialogue-text{color:#344c4b}.speaker{color:#876c3e}
-.dialogue-portrait{background:#c2d0c0;border-color:#84978b}.portrait-person{background:#9b8269;border-color:#344c4b}.portrait-person:before{background:#c99e7c;border-color:#344c4b}
-.mode-orwell .pixel-sky{background:linear-gradient(#829eaa,#c2c9ba 88%)}.mode-orwell .sun{background:#d4d5c2;box-shadow:0 0 0 12px #d4d5c222}.mode-orwell .building{background:#aebbb8;filter:saturate(.65)}.mode-orwell .road{background:linear-gradient(#77827f,#53635e)}
-.mode-huxley .pixel-sky{background:linear-gradient(#b9d9c8,#f0dfb0 88%)}.mode-huxley .sun{background:#fff0bd;box-shadow:0 0 0 12px #fff0bd44,0 0 45px #fff0bd88}.mode-huxley .building{background:#ded5b9}.mode-huxley .road{background:linear-gradient(#a6a18a,#7c8878)}
-.world-track.time-afternoon .pixel-sky{background:linear-gradient(#8fc3d0,#f0dcae 88%)}.world-track.time-sunset .pixel-sky{background:linear-gradient(#d98d88,#f2bd91 88%)}.world-track.time-sunset .sun{top:145px;background:#ffe0a0;box-shadow:0 0 35px #ffcb8b99}
-.world-track.time-evening .pixel-sky{background:linear-gradient(#536b82,#c18e86 88%)}.world-track.time-evening .sun{top:185px;background:#f1c99b}
-.world-track.time-night .pixel-sky{background:linear-gradient(#263c59,#53667a 88%)}.world-track.time-night .sun{top:55px;width:38px;height:38px;background:#e5e4d2}
-.world-track.time-night .building{background:#65747b;filter:brightness(.78)}.world-track.time-night .building i{background:#f0d995;box-shadow:0 0 8px #f0d99588}.world-track.time-night .lamp:before{box-shadow:0 0 18px 7px #f5df9b99}.world-track.time-night .road{background:linear-gradient(#58636b,#303d48)}
-@media(max-width:620px){.explore-world{min-height:390px}.world-track{min-height:390px}.dialogue-layer{padding:8px;gap:8px;bottom:52px}.dialogue-portrait{display:none}.dialogue{padding:12px;min-height:145px}.city-bottom{font-size:9px}.touch-pad{transform:scale(.9);transform-origin:bottom right}.map-hint{max-width:48%;font-size:9px}}
->
+</html/
