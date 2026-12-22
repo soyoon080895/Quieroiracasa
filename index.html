@@ -56,7 +56,8 @@ textarea{width:100%;min-height:130px;background:#0d151c;color:var(--ink);border:
 footer{position:relative;z-index:2;padding:12px 22px;color:#879398;font-size:11px;text-align:right}
 @media(max-width:620px){.choices{grid-template-columns:1fr}.screen{min-height:calc(100vh - 24px)}#app{padding:12px}.npc-stage{min-height:150px}.npc{transform:scale(.8);transform-origin:bottom}.topbar{font-size:10px}}
 
-/* --- THE IDEAL: pixel city redesign --- */\n.npc-marker.visited{opacity:.42;filter:grayscale(1)}.npc-marker.visited:after{content:"✓";position:absolute;top:-10px;right:0;color:#e6d49c;background:#17232b;border:1px solid #e6d49c;padding:1px 4px;font-size:10px}
+/* --- THE IDEAL: pixel city redesign --- */
+.touch-pad{position:absolute;z-index:12;right:12px;bottom:12px;display:grid;grid-template-columns:42px 42px 42px;grid-template-rows:38px 38px;gap:4px}.touch-pad button{background:#101820dd;color:#f1e6c5;border:2px solid #a99e7b;font-size:15px;touch-action:none;user-select:none}.touch-pad button[data-move="up"]{grid-column:2;grid-row:1}.touch-pad button[data-move="left"]{grid-column:1;grid-row:2}.touch-pad button[data-move="down"]{grid-column:2;grid-row:2}.touch-pad button[data-move="right"]{grid-column:3;grid-row:2}.npc-marker{touch-action:manipulation}.dialogue-layer[hidden]{display:none!important}\n.npc-marker.visited{opacity:.42;filter:grayscale(1)}.npc-marker.visited:after{content:"✓";position:absolute;top:-10px;right:0;color:#e6d49c;background:#17232b;border:1px solid #e6d49c;padding:1px 4px;font-size:10px}
 :root{--pixel-line:#17202a;--pixel-gold:#e4c982}
 .screen{border:4px solid #29343a;box-shadow:0 0 0 4px #111820,0 24px 70px #0009}
 .city-bg{background:linear-gradient(#273d50 0 62%,#46505a 62%)}
@@ -159,7 +160,8 @@ footer{position:relative;z-index:2;padding:12px 22px;color:#879398;font-size:11p
       <div class="npc-marker n3" data-npc="3"><span class="npc-figure green"><i></i></span><small>시민 04</small></div>
       <div class="npc-marker n4" data-npc="4"><span class="npc-figure gray"><i></i></span><small>시민 05</small></div>
       <div class="player" id="player"><span></span></div>
-      <div class="map-hint" id="map-hint">이동: 방향키 / WASD　　대화: NPC 가까이에서 SPACE 또는 NPC 클릭</div>
+      <div class="map-hint" id="map-hint">이동: 화면 버튼 / 방향키 / WASD　·　NPC를 눌러 대화</div>
+<div class="touch-pad" aria-label="이동 버튼"><button type="button" data-move="up">▲</button><button type="button" data-move="left">◀</button><button type="button" data-move="down">▼</button><button type="button" data-move="right">▶</button></div>
     </div>
   </div>
   <div class="dialogue-layer" id="dialogue-layer" hidden>
@@ -243,10 +245,12 @@ $("confirm-final").onclick=()=>{const changed=first!==chosen;$("summary").innerH
 $("finish").onclick=()=>{const text=$("reflection-text").value.trim();const data="THE IDEAL — REFLECTION\n세계: "+mode.toUpperCase()+"\n처음 선택: "+ideals[first][0]+"\n최종 선택: "+ideals[chosen][0]+"\n\n생각 기록:\n"+(text||"(작성하지 않음)");localStorage.setItem("the-ideal-reflection",data);$("saved").hidden=false;$("saved").innerHTML="<b>기록이 이 브라우저에 저장되었습니다.</b><p class='small'>아래 내용을 복사해 별도로 보관할 수 있습니다.</p><textarea readonly id='copy-area'></textarea><button class='btn' id='copy-btn'>내용 복사</button>";$("copy-area").value=data;$("copy-btn").onclick=async()=>{try{await navigator.clipboard.writeText(data);$("copy-btn").textContent="복사 완료"}catch(e){$("copy-area").select();document.execCommand("copy");$("copy-btn").textContent="복사 완료"}}};
 
 function updatePlayer(){$("player").style.left=playerX+"%";$("player").style.bottom=playerY+"%";}
+function movePlayer(direction){if(dialogueOpen)return;const step=4;if(direction==="left")playerX=Math.max(2,playerX-step);if(direction==="right")playerX=Math.min(94,playerX+step);if(direction==="up")playerY=Math.min(29,playerY+3);if(direction==="down")playerY=Math.max(5,playerY-3);updatePlayer();}
+document.querySelectorAll("[data-move]").forEach(btn=>{const direction=btn.dataset.move;btn.addEventListener("pointerdown",e=>{e.preventDefault();movePlayer(direction);});btn.addEventListener("click",e=>{e.preventDefault();movePlayer(direction);});});
 function interactNpc(i){if(dialogueOpen||visited.has(i))return;const el=document.querySelector('[data-npc="'+i+'"]');const npcX=parseFloat(el.style.left||getComputedStyle(el).left);activeNpc=i;line=0;dialogueOpen=true;$("dialogue-layer").hidden=false;renderDialogue();}
-document.querySelectorAll(".npc-marker").forEach(el=>el.addEventListener("click",()=>interactNpc(Number(el.dataset.npc))));
+document.querySelectorAll(".npc-marker").forEach(el=>{el.addEventListener("click",e=>{e.preventDefault();interactNpc(Number(el.dataset.npc));});el.addEventListener("pointerup",e=>{e.preventDefault();interactNpc(Number(el.dataset.npc));});});
 document.addEventListener("keydown",e=>{if(!$("city").classList.contains("active")||dialogueOpen)return;const key=e.key.toLowerCase();let moved=false;if(["arrowleft","a"].includes(key)){playerX=Math.max(2,playerX-3);moved=true;}if(["arrowright","d"].includes(key)){playerX=Math.min(94,playerX+3);moved=true;}if(["arrowup","w"].includes(key)){playerY=Math.min(29,playerY+2);moved=true;}if(["arrowdown","s"].includes(key)){playerY=Math.max(5,playerY-2);moved=true;}if(moved){e.preventDefault();updatePlayer();}if(key===" "||key==="enter"){e.preventDefault();let nearest=-1,dist=999;document.querySelectorAll(".npc-marker").forEach(el=>{const x=parseFloat(el.dataset.npc)*18+12;const d=Math.abs(playerX-x);if(d<dist){dist=d;nearest=Number(el.dataset.npc);}});if(dist<17)interactNpc(nearest);else $("city-message").textContent="시민 가까이 이동한 뒤 SPACE를 눌러 대화하세요."; }});
 $("leave-city").onclick=()=>{if(visited.size===5){show("final");renderFinal();}};
-\n</script>
+</script>
 </body>
 </html>
