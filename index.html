@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18202a">
+<title>THE IDEAL — Who decides what is ideal?</title>
+<style>
+:root{--ink:#e9e6dc;--muted:#aab0b2;--panel:#111a22;--line:#617078;--accent:#d7bd7a;--sky:#273b4a;--ground:#263039}
+*{box-sizing:border-box}body{margin:0;background:#111820;color:var(--ink);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;min-height:100vh}
+button,textarea{font:inherit}button{cursor:pointer;color:inherit}
+#app{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+.screen{display:none;width:min(100%,980px);min-height:min(760px,calc(100vh - 36px));position:relative;overflow:hidden;border:3px solid #59666b;background:#1a252e;box-shadow:0 18px 60px #0008}
+.screen.active{display:flex;flex-direction:column}
+.city-bg{position:absolute;inset:0;overflow:hidden;background:linear-gradient(var(--sky) 0 62%,var(--ground) 62%);transition:background .8s}
+.city-bg:before{content:"";position:absolute;left:0;right:0;bottom:22%;height:38%;background:repeating-linear-gradient(90deg,transparent 0 5%,#17232d 5% 8%,transparent 8% 12%),linear-gradient(90deg,#1a2933,#34404a,#1b2932);clip-path:polygon(0 30%,8% 30%,8% 0,18% 0,18% 22%,27% 22%,27% 8%,40% 8%,40% 35%,53% 35%,53% 5%,66% 5%,66% 26%,76% 26%,76% 0,89% 0,89% 33%,100% 33%,100% 100%,0 100%)}
+.city-bg:after{content:"";position:absolute;bottom:0;left:0;right:0;height:23%;background:repeating-linear-gradient(90deg,transparent 0 7%,#839098 7% 7.3%,transparent 7.3% 14%),linear-gradient(#303a40,#182128)}
+.window{position:absolute;width:9px;height:12px;background:#d7bd7a;box-shadow:0 0 8px #d7bd7a66;opacity:.7}
+.streetline{position:absolute;bottom:11%;left:0;right:0;border-top:2px dashed #aab0b244}
+.mode-orwell .city-bg{background:linear-gradient(#18232f 0 62%,#202b32 62%)}
+.mode-huxley .city-bg{background:linear-gradient(#8c8a79 0,#b8a98b 62%,#55564f 62%)}
+.mode-huxley .city-bg:before{filter:sepia(.45) brightness(1.2)}
+.mode-huxley .city-bg:after{filter:sepia(.35) brightness(1.15)}
+.content{position:relative;z-index:2;padding:clamp(22px,5vw,54px);width:100%;display:flex;flex-direction:column;justify-content:center}
+.kicker{font-size:12px;letter-spacing:.24em;color:var(--accent);margin-bottom:18px}
+h1{font-size:clamp(38px,8vw,76px);line-height:1;margin:0 0 16px;letter-spacing:.04em}
+h2{font-size:clamp(24px,4vw,36px);margin:0 0 16px}
+p{line-height:1.8;color:#d0d4d1;max-width:680px}
+.subtitle{font-size:14px;letter-spacing:.12em;color:#bdc5c5}
+.panel{background:#101820eF;border:2px solid #718087;padding:clamp(18px,3vw,28px);max-width:760px;margin-top:24px;box-shadow:7px 7px 0 #0005}
+.btn{border:1px solid #aab0b2;background:#26343d;padding:13px 20px;margin:7px 7px 0 0;text-align:left;transition:.15s}
+.btn:hover,.btn:focus{background:#3a4b55;border-color:var(--accent);outline:none;transform:translateY(-1px)}
+.btn.primary{background:#bba56e;color:#18202a;border-color:#e6d49c;font-weight:bold}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.choice{padding:16px;border:1px solid #69777d;background:#17232c;text-align:left;min-height:94px}
+.choice strong{display:block;color:var(--accent);font-size:17px;margin-bottom:8px}
+.choice span{font-size:13px;line-height:1.6;color:#d0d4d1}
+.choice.selected{border:2px solid var(--accent);background:#33404a}
+.topbar{position:relative;z-index:2;display:flex;justify-content:space-between;gap:12px;padding:16px 22px;background:#101820d9;border-bottom:1px solid #66747a;font-size:12px;color:#c5ccca}
+.game-area{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(16px,4vw,36px)}
+.npc-stage{display:flex;align-items:flex-end;justify-content:center;min-height:210px;padding:20px}
+.npc{width:76px;height:116px;position:relative;background:#b7a47b;border:4px solid #202932;box-shadow:7px 7px 0 #0004}
+.npc:before{content:"";position:absolute;width:46px;height:43px;left:11px;top:-38px;background:#d1b18b;border:4px solid #202932}
+.npc:after{content:"";position:absolute;left:17px;top:-23px;width:8px;height:5px;background:#263039;box-shadow:22px 0 #263039,8px 16px #8c5c53}
+.npc.alt{background:#708c91}.npc.alt:before{background:#b9a08c}
+.dialogue{background:#101820f5;border:3px solid #aab4b4;padding:20px;min-height:185px;box-shadow:8px 8px 0 #0006}
+.speaker{color:var(--accent);font-weight:bold;margin-bottom:12px}
+.dialogue-text{line-height:1.8;min-height:62px;white-space:pre-wrap}
+.dialogue-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.progress{height:5px;background:#43515a;margin-top:12px}.progress span{display:block;height:100%;background:var(--accent);width:0}
+textarea{width:100%;min-height:130px;background:#0d151c;color:var(--ink);border:1px solid #718087;padding:14px;line-height:1.7;resize:vertical}
+.small{font-size:12px;color:#aab4b4}.mode-card{display:inline-block;border:1px solid #819098;padding:12px 16px;margin:6px 8px 0 0;background:#17232c;min-width:180px}
+.mode-card b{display:block;color:var(--accent);margin-bottom:6px}
+.result{border-left:3px solid var(--accent);padding:10px 16px;margin:14px 0;background:#18242c}
+footer{position:relative;z-index:2;padding:12px 22px;color:#879398;font-size:11px;text-align:right}
+@media(max-width:620px){.choices{grid-template-columns:1fr}.screen{min-height:calc(100vh - 24px)}#app{padding:12px}.npc-stage{min-height:150px}.npc{transform:scale(.8);transform-origin:bottom}.topbar{font-size:10px}}
+</style>
+</head>
+<body>
+<div id="app">
+<section class="screen active" id="intro"><div class="city-bg"></div><div class="content">
+<div class="kicker">AN INTERACTIVE EXPLORATION OF THE SELF</div><h1>THE IDEAL</h1><div class="subtitle">WHO DECIDES WHAT IS IDEAL?</div>
+<div class="panel"><p>당신이 생각하는 이상적인 인간은 어떤 사람인가요?<br>이 도시에는 서로 다른 기준으로 살아가는 사람들이 있습니다. 그들과 대화한 뒤, 처음의 선택을 다시 마주해 보세요.</p>
+<p class="small">이 경험에는 정답이 없습니다. 선택을 바꾸지 않아도 괜찮습니다.</p>
+<div style="margin-top:18px"><button class="btn primary" id="start">START</button></div></div>
+</div><footer>THE IDEAL · 01 / INTRO</footer></section>
+<section class="screen" id="mode"><div class="city-bg"></div><div class="content">
+<div class="kicker">CHOOSE YOUR WORLD</div><h2>당신이 살아갈 세계를 선택하세요.</h2><p>두 세계는 사람들의 생각과 행동에 서로 다른 방식으로 영향을 줍니다.</p>
+<div class="panel"><button class="mode-card" data-mode="orwell"><b>ORWELL</b><span class="small">규칙 · 감시 · 질서</span></button><button class="mode-card" data-mode="huxley"><b>HUXLEY</b><span class="small">안정 · 만족 · 편안함</span></button>
+<p class="small">ORWELL은 통제와 사회적 기준을, HUXLEY는 편안함과 만족을 통한 동조를 모티프로 합니다.</p></div></div><footer>THE IDEAL · 02 / WORLD</footer></section>
+<section class="screen" id="selection"><div class="city-bg"></div><div class="content">
+<div class="kicker" id="selection-kicker">FIRST SELECTION</div><h2>당신이 생각하는 이상적인 인간은?</h2><p>가장 가깝다고 생각하는 모습을 하나 선택해 주세요.</p><div class="choices" id="choices"></div><div><button class="btn primary" id="confirm-choice" disabled>선택 완료</button></div></div><footer>THE IDEAL · SELECTION</footer></section>
+<section class="screen" id="city"><div class="topbar"><span id="world-label">THE CITY</span><span id="npc-count">ENCOUNTER 1 / 5</span></div><div class="city-bg"></div><div class="game-area">
+<div class="npc-stage"><div class="npc" id="npc-sprite"></div></div>
+<div class="dialogue"><div class="speaker" id="speaker">시민</div><div class="dialogue-text" id="dialogue-text"></div><div class="dialogue-actions"><button class="btn primary" id="next-line">다음</button></div><div class="progress"><span id="progress-bar"></span></div></div></div><footer>대화를 읽고 다음을 눌러 진행하세요.</footer></section>
+<section class="screen" id="final"><div class="city-bg"></div><div class="content"><div class="kicker">FINAL SELECTION</div><h2>이제 다시 생각해 봅시다.</h2><p>처음과 같은 질문입니다. 지금 당신이 생각하는 이상적인 인간은 어떤 사람인가요?</p><div class="choices" id="final-choices"></div><button class="btn primary" id="confirm-final" disabled>선택 완료</button></div><footer>THE IDEAL · 04 / RECONSIDER</footer></section>
+<section class="screen" id="reflection"><div class="city-bg"></div><div class="content"><div class="kicker">REFLECTION</div><h2>당신의 선택을 돌아보세요.</h2><div class="panel" id="summary"></div>
+<p>대화를 거친 뒤, 처음의 선택과 지금의 선택을 비교하며 떠오른 생각을 자유롭게 적어 주세요.</p><textarea id="reflection-text" placeholder="무엇이 생각을 바꾸거나 더 확신하게 만들었나요? 사회가 기대하는 모습과 내가 원하는 모습은 같았나요?"></textarea>
+<p class="small">응답은 이 브라우저에만 저장됩니다. 제출 버튼을 누르면 아래에서 내용을 확인하고 복사할 수 있습니다.</p><button class="btn primary" id="finish">기록 마치기</button><div id="saved" class="panel" hidden></div></div><footer>THE IDEAL · 05 / REFLECTION</footer></section>
+</div>
+<script>
+const ideals=[
+["신념을 지키는 인간","자신의 신념과 가치관을 삶의 중요한 기준으로 삼고 쉽게 저버리지 않는 사람."],
+["충성스러운 인간","자신이 속한 국가·공동체·조직에 헌신하며 의무와 질서를 지키는 사람."],
+["유능한 인간","뛰어난 능력과 효율성으로 맡은 일을 빠르고 완벽하게 해내는 사람."],
+["성공한 인간","사회적 지위와 경제적 성취를 이루고 타인에게 인정받는 사람."],
+["자유로운 인간","사회적 규범과 타인의 기대에 얽매이지 않고 자신의 신념에 따라 살아가는 사람."],
+["행복한 인간","외부 성취와 평가보다 내면의 만족, 안정, 행복을 중시하는 사람."]
+];
+const dialogues=[
+[
+["시민 1",["안녕하세요. 당신은 어떤 사람이 이상적이라고 생각하나요?","신념이라... 중요한 가치죠. 그런데 시대는 계속 변하고 있지 않나요? 사회가 변하고 세상이 달라진다면 그에 맞춰 신념도 변해야 하지 않을까요?"]],
+["시민 2",["자신의 생각을 끝까지 밀고 나가 본 적 있나요? 저한테는 그게 참 어려운 일이었어요.","신념 때문에 결국 다른 사람과 갈등이 생기기도 하고, 현실적인 문제를 해결하지 못하는 경우도 있더라고요. 그런 상황에서도 신념을 지키는 게 정말 중요한 걸까요?"]],
+["시민 3",["자신이 옳다고 믿는 것을 끝까지 지키는 것과, 어쩌면 자신이 틀렸을 수도 있다는 사실을 인정하는 것. 당신은 어느 쪽이 더 중요하다고 생각하나요?"]],
+["신념에 사로잡힌 사람",["전... 제 신념을 위해서라면 무엇이든 할 수 있어요!! 남의 이해가 중요한가요? 상관없어요. 그들의 믿음이 약한 것이죠. 제 생각을 의심하다니, 그런 일이 있을 수 있나요?"]],
+["지친 시민",["신념이요?... 오랜만에 듣는 느낌이네요. 예전엔 저도 그런 걸 따랐던 것 같은데, 현실에 따라 결국 바뀌게 되더라고요. 결국 끝까지 한 길로 가는 것은 상상 속에서만 가능한 일이었죠."]]
+],
+[
+["시민 1",["충성스럽고 책임감 있는 사람을 이상적으로 생각하는군요. 그런데 자신이 속한 집단의 생각이 항상 옳은 건 아니잖아요?","개인의 생각과 집단의 방향이 다를 때는 어떻게 해야 할까요?"]],
+["시민 2",["저도 한때는 제가 속한 곳을 위해 최선을 다했어요.","그런데 조직이 내린 결정이 누군가에게 부당한 결과를 가져온다면 어떨까요? 그 결정이 잘못됐다는 걸 알면서도 따르는 게 맞는 걸까요?"]],
+["시민 3",["자신이 속한 집단이 잘못된 방향으로 나아가고 있다는 걸 알게 된다면, 그래도 그곳에 남아 충성하는 게 맞을까요? 아니면 반대하는 것이 오히려 진정한 책임이라고 생각하나요?"]],
+["질서를 중시하는 사람",["전 개인의 생각보다 공동체가 훨씬 중요하다고 생각해요. 모두가 각자의 판단만 내세우면 결국 아무것도 제대로 돌아가지 않겠죠. 누군가는 결정하고, 나머지는 그 결정을 따라야 해요. 그게 질서를 유지하는 가장 확실한 방법 아닌가요?"]],
+["지친 시민",["충성이라... 결국 어디에 속하든 비슷하지 않나요? 처음에는 무언가를 바꿀 수 있을 거라고 생각하지만, 시간이 지나면 주어진 역할에 익숙해지죠. 굳이 나서서 문제를 만들 필요가 있나 싶기도 하고요."]]
+],
+[
+["시민 1",["유능한 사람이 되고 싶다는 거군요. 그런데 유능함의 기준은 누가 정하는 걸까요?","일을 빠르게 처리하는 사람과 더 나은 결과를 위해 오래 고민하는 사람 중 누가 더 유능하다고 생각하나요?"]],
+["시민 2",["요즘은 뭐든 잘하고 빠르게 해내는 사람이 인정받는 것 같아요.","그런데 자신이 생각하는 이상적인 모습에 도달하지 못하면 어떤 기분이 들까요? 지금의 자신이 부족하다고 느껴지지는 않을까요?"]],
+["시민 3",["사회가 필요로 하는 능력과 자신이 정말 잘하고 싶은 일이 다르다면, 당신은 무엇을 선택할 건가요?"]],
+["성과를 좇는 사람",["전 시간을 낭비하는 게 가장 싫어요. 쉬는 시간에도 무언가를 배우고, 모든 일을 남들보다 빠르고 정확하게 해내야 하죠. 결국 능력이 있어야 인정받을 수 있는 거잖아요? 능력이 부족하다면 더 노력해야 하는 것 아닌가요?"]],
+["지친 시민",["유능한 사람이요... 그런 사람은 어디에나 있죠. 아무리 노력해도 누군가는 항상 나보다 뛰어나더라고요. 한 가지를 잘하게 되면 또 다른 능력을 요구하고요. 도대체 어디까지 잘해야 충분한 걸까요?"]]
+],
+[
+["시민 1",["성공한 사람이 되고 싶군요. 그런데 성공의 기준은 누가 정하는 걸까요?","다른 사람들에게 인정받지 못하더라도 스스로 만족하는 삶이라면 성공이라고 생각하나요?"]],
+["시민 2",["성공하려면 어느 정도 경쟁은 피할 수 없겠죠.","그런데 모두가 같은 목표를 향해 달려간다면 누군가는 반드시 뒤처질 수밖에 없어요. 다른 사람보다 앞서는 것이 그렇게 중요한 걸까요?"]],
+["시민 3",["자신이 정말 원해서 성공을 추구하는 건가요? 아니면 사회가 성공이라고 정해 놓은 모습을 원하고 있는 건가요?"]],
+["성공을 좇는 사람",["전 반드시 성공할 거예요. 남들보다 앞서고, 더 많은 걸 가지고, 누구에게나 인정받을 거예요. 그러려면 경쟁에서 이겨야겠죠. 다른 사람을 신경 쓰다가 기회를 놓치는 게 더 어리석은 일 아닌가요?"]],
+["지친 시민",["성공이요?... 사람들은 늘 더 높은 곳을 바라보죠. 하나를 얻으면 또 다른 목표가 생기고, 남들과 비교하다 보면 만족할 틈도 없어요. 결국 어디까지 가야 성공했다고 할 수 있을까요? 어차피 끝은 없을 텐데요."]]
+],
+[
+["시민 1",["자유롭게 살아가는 게 이상적이라고 생각하는군요. 그런데 사회에서 살아가는 이상 어느 정도 규칙은 필요하지 않을까요?","자유를 위해 규칙을 거부하는 것이 항상 좋은 선택일까요?"]],
+["시민 2",["자신의 선택을 스스로 결정하는 건 중요하죠.","하지만 그 선택이 다른 사람에게 영향을 미친다면요? 다른 사람의 자유를 침해하면서까지 자신의 자유를 지키는 것도 괜찮다고 생각하나요?"]],
+["시민 3",["자신이 원하는 대로 살아가는 것과 다른 사람들과 함께 살아가기 위해 스스로 선택을 제한하는 것. 어느 쪽이 진정한 자유에 더 가깝다고 생각하나요?"]],
+["자유를 주장하는 사람",["전 누구에게도 제 행동을 제한받고 싶지 않아요!! 제가 원하는 대로 행동하는 게 자유 아닌가요? 다른 사람에게 피해가 조금 생기더라도 그건 제 선택이잖아요. 왜 타인의 기준 때문에 제 자유를 포기해야 하죠?"]],
+["지친 시민",["자유라... 누구나 자유롭게 살고 싶다고 말하죠. 하지만 결국 학교, 직장, 사회가 정해 놓은 규칙 안에서 살아가잖아요. 어차피 완전히 자유로운 삶은 불가능한데, 그렇게 애써 봐야 무슨 소용인가 싶어요."]]
+],
+[
+["시민 1",["행복한 삶을 추구하는군요. 그런데 행복의 기준은 사람마다 다르잖아요?","개인이 느끼는 행복과 사회가 생각하는 행복이 다르다면 무엇을 더 중요하게 생각하나요?"]],
+["시민 2",["누구나 행복하게 살고 싶어 하죠.","하지만 때로는 불편한 진실을 마주하거나 어려운 문제를 해결해야 할 때도 있어요. 행복을 위해 그런 문제를 외면하는 것도 괜찮다고 생각하나요?"]],
+["시민 3",["자신이 행복하다고 느낀다면 그 행복이 어떤 방식으로 만들어졌는지는 중요하지 않을까요? 스스로 선택한 행복이 아니라 누군가 만들어 준 행복이라도 괜찮다고 생각하나요?"]],
+["편안함을 좇는 사람",["전 굳이 불편한 일을 겪고 싶지 않아요. 고민할 필요도 없고, 갈등할 필요도 없고, 매일 만족스럽게 살 수 있다면 그걸로 충분하죠. 진실이든 자유든 행복보다 중요한 게 있나요?"]],
+["지친 시민",["행복이요?... 행복해지려고 애쓰는 것도 참 피곤한 일이에요. 잠깐 행복해졌다가도 금세 다른 걱정이 생기잖아요. 어차피 모든 걸 만족시킬 수는 없는데, 그냥 주어진 대로 살아가는 게 낫지 않을까요?"]]
+]
+];
+let mode="orwell",first=-1,chosen=-1,group=0,encounter=0,line=0;
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");document.body.className=mode==="huxley"?"mode-huxley":"mode-orwell"}
+function buildChoices(target,selected,onPick){const el=$(target);el.innerHTML="";ideals.forEach((v,i)=>{const b=document.createElement("button");b.className="choice"+(selected===i?" selected":"");b.innerHTML="<strong>"+(i+1)+". "+v[0]+"</strong><span>"+v[1]+"</span>";b.onclick=()=>onPick(i);el.appendChild(b)})}
+$("start").onclick=()=>show("mode");
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$("selection-kicker").textContent="FIRST SELECTION · "+mode.toUpperCase();show("selection");renderInitial()});
+function renderInitial(){buildChoices("choices",chosen,i=>{chosen=i;renderInitial();$("confirm-choice").disabled=false})}
+$("confirm-choice").onclick=()=>{first=chosen;group=ideals[first]?first:0;encounter=0;line=0;show("city");renderDialogue()};
+function renderDialogue(){const item=dialogues[group][encounter];$("speaker").textContent=item[0];$("dialogue-text").textContent=item[1][line];$("npc-count").textContent="ENCOUNTER "+(encounter+1)+" / 5";$("world-label").textContent=mode==="orwell"?"ORWELL · 감시와 질서":"HUXLEY · 안정과 만족";$("npc-sprite").className="npc"+(encounter%2?" alt":"");const total=dialogues[group].reduce((n,x)=>n+x[1].length,0);let done=dialogues[group].slice(0,encounter).reduce((n,x)=>n+x[1].length,0)+line;$("progress-bar").style.width=(done/total*100)+"%";$("next-line").textContent=line<item[1].length-1?"다음":"다음 인물"}
+$("next-line").onclick=()=>{const item=dialogues[group][encounter];if(line<item[1].length-1){line++}else if(encounter<4){encounter++;line=0}else{show("final");renderFinal();return}renderDialogue()};
+function renderFinal(){buildChoices("final-choices",chosen,i=>{chosen=i;renderFinal();$("confirm-final").disabled=false})}
+$("confirm-final").onclick=()=>{const changed=first!==chosen;$("summary").innerHTML="<div class='result'><b>처음 선택</b><br>"+ideals[first][0]+"</div><div class='result'><b>최종 선택</b><br>"+ideals[chosen][0]+"</div><p>"+(changed?"처음과 다른 선택을 했습니다.":"처음의 선택을 유지했습니다.")+"</p><p class='small'>선택의 변화 여부만으로 생각의 변화를 판단할 수는 없습니다. 선택을 유지했더라도 이유나 확신은 달라졌을 수 있습니다.</p>";show("reflection")};
+$("finish").onclick=()=>{const text=$("reflection-text").value.trim();const data="THE IDEAL — REFLECTION\n세계: "+mode.toUpperCase()+"\n처음 선택: "+ideals[first][0]+"\n최종 선택: "+ideals[chosen][0]+"\n\n생각 기록:\n"+(text||"(작성하지 않음)");localStorage.setItem("the-ideal-reflection",data);$("saved").hidden=false;$("saved").innerHTML="<b>기록이 이 브라우저에 저장되었습니다.</b><p class='small'>아래 내용을 복사해 별도로 보관할 수 있습니다.</p><textarea readonly id='copy-area'></textarea><button class='btn' id='copy-btn'>내용 복사</button>";$("copy-area").value=data;$("copy-btn").onclick=async()=>{try{await navigator.clipboard.writeText(data);$("copy-btn").textContent="복사 완료"}catch(e){$("copy-area").select();document.execCommand("copy");$("copy-btn").textContent="복사 완료"}}};
+</script>
+</body>
+</html>
