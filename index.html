@@ -350,7 +350,7 @@ body{background:#dce6df;color:#263d40}
 .city-bg .time-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
 #intro .city-bg,#mode .city-bg,#selection .city-bg{background:#91b6c5}
 #final .city-bg,#reflection .city-bg{background:#18283f}
-.screen:not(#city) .content{color:#f3f1e9}
+.screen:not(#city) .content{color:#e1d8c7}
 .screen:not(#city) .content h1,.screen:not(#city) .content h2{color:#fff9ed;text-shadow:1px 2px 3px #192533}
 .screen:not(#city) .content p,.screen:not(#city) .small,.screen:not(#city) .choice span,.screen:not(#city) .mode-card span{color:#e0e6e9}
 .screen:not(#city) .panel,.screen:not(#city) .choices,.screen:not(#city) .choice,.screen:not(#city) .mode-card{color:#f5f3ed}
@@ -358,6 +358,14 @@ body{background:#dce6df;color:#263d40}
 #reflection textarea{background:#17232e;color:#f5f3ed;border:1px solid #8c9ca5}
 #reflection textarea::placeholder{color:#bfcbd2;opacity:1}
 .screen:not(#city) .content{background:rgba(18,29,40,.76)}
+</style><style>
+#city .dialogue-layer{align-items:stretch!important;max-height:calc(100% - 85px);overflow:auto;box-sizing:border-box}
+#city .dialogue-layer[hidden]{display:none!important}
+#city .dialogue{flex:1 1 0!important;min-width:0!important;min-height:0!important;background:#263746!important;color:#f1e7d5!important}
+#city .dialogue-text{color:#f1e7d5!important;white-space:pre-wrap;overflow-wrap:anywhere}
+#city .speaker{color:#e9c58e!important}
+#city .dialogue-portrait{align-self:flex-end}
+#city .dialogue-actions .btn{color:#18202a!important;background:#d7b77d!important}
 </style></head>
 <body>
 <div id="app">
