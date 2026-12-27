@@ -345,6 +345,19 @@ body{background:#dce6df;color:#263d40}
 #city .topbar{padding:10px 16px}
 #city .dialogue-portrait{background:#8fa7a5}
 #city .npc-marker small{display:none!important}
+</style><style>
+#intro .city-bg:before,#intro .city-bg:after,#mode .city-bg:before,#mode .city-bg:after,#selection .city-bg:before,#selection .city-bg:after,#final .city-bg:before,#final .city-bg:after,#reflection .city-bg:before,#reflection .city-bg:after{display:none}
+.city-bg .time-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+#intro .city-bg,#mode .city-bg,#selection .city-bg{background:#91b6c5}
+#final .city-bg,#reflection .city-bg{background:#18283f}
+.screen:not(#city) .content{color:#f3f1e9}
+.screen:not(#city) .content h1,.screen:not(#city) .content h2{color:#fff9ed;text-shadow:1px 2px 3px #192533}
+.screen:not(#city) .content p,.screen:not(#city) .small,.screen:not(#city) .choice span,.screen:not(#city) .mode-card span{color:#e0e6e9}
+.screen:not(#city) .panel,.screen:not(#city) .choices,.screen:not(#city) .choice,.screen:not(#city) .mode-card{color:#f5f3ed}
+#city .dialogue-layer,#city .dialogue-text,#city .speaker,#summary,#saved{color:#f5f3ed}
+#reflection textarea{background:#17232e;color:#f5f3ed;border:1px solid #8c9ca5}
+#reflection textarea::placeholder{color:#bfcbd2;opacity:1}
+.screen:not(#city) .content{background:rgba(18,29,40,.76)}
 </style></head>
 <body>
 <div id="app">
@@ -492,6 +505,22 @@ R(0,293,1300,67,'#536675');R(0,299,1300,2,'#819297');for(let x=0;x<1300;x+=50)R(
 for(let x=80;x<1300;x+=225){R(x,236,3,28,'#495d63');R(x-4,230,11,8,'#d7b884');R(x-5,228,13,3,'#435565');}
 }
 const original=setTime;window.setTime=function(stage){original(stage);draw(stage)};draw(0);
+})();
+</script><script>
+(function(){
+const source=document.querySelector('#city canvas.scene-art');
+if(!source)return;
+const oldSet=window.setTime;
+const snapshots={};
+for(const stage of [0,4]){
+ oldSet(stage);
+ const c=document.createElement('canvas');c.width=source.width;c.height=source.height;c.getContext('2d').drawImage(source,0,0);snapshots[stage]=c.toDataURL();
+}
+oldSet(0);
+for(const [id,stage] of [['intro',0],['mode',0],['selection',0],['final',4],['reflection',4]]){
+ const bg=document.querySelector('#'+id+' .city-bg');if(!bg)continue;
+ const img=document.createElement('img');img.className='time-scene';img.alt='';img.src=snapshots[stage];bg.prepend(img);
+}
 })();
 </script></body>
 </html>
